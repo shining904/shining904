@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+@font-face { font-family: "Black Han Sans"; src: url("fonts/black-han-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+@font-face { font-family: "Black Han Sans"; src: url("fonts/black-han-sans-korean-400-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 500; src: url("fonts/noto-sans-kr-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 500; src: url("fonts/noto-sans-kr-korean-500-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 800; src: url("fonts/noto-sans-kr-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 800; src: url("fonts/noto-sans-kr-korean-800-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Noto Sans KR", sans-serif; color: #fff;
+  background: radial-gradient(circle at 50% 28%, #1c3a8a 0%, #11265f 55%, #0a173d 100%); }
+.bhs { font-family: "Black Han Sans", sans-serif; font-weight: 400; }
+.lime { color: #c9e83c; } .coral { color: #ff5c5c; }
+.grid { position: absolute; inset: 0; opacity: .08;
+  background-image: linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px);
+  background-size: 90px 90px; }
+.c { position: absolute; left: 120px; width: 768px; text-align: center; }
+.chev { position: absolute; height: 120px; background: #c9e83c; color: #0b1a45;
+  clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%, 7% 50%);
+  display: flex; align-items: center; justify-content: center; }
+
+#t-pill { position: absolute; left: 504px; top: 310px; transform: translateX(-50%); white-space: nowrap;
+  padding: 16px 48px; border: 3px solid rgba(255,255,255,.7); border-radius: 60px; font-size: 44px; font-weight: 800; }
+#t-2w { top: 420px; font-size: 168px; line-height: 1; }
+#t-2w span { display: inline-block; }
+#t-toeic { top: 620px; font-size: 150px; line-height: 1.02; letter-spacing: -2px; }
+#t-toeic span { display: inline-block; }
+#t-sub { top: 960px; font-size: 34px; line-height: 1.35; font-weight: 500; color: #9ec3ff; }
+#t-chev { left: 154px; width: 700px; top: 1090px; height: 110px; font-size: 54px; }
+</style>
+      <div id="root" data-composition-id="title" data-width="1080" data-height="1920">
+<div class="grid"></div>
+<div id="t-pill">2026 이천시 청년특강</div>
+<div id="t-2w" class="c bhs"><span>2주</span> <span class="lime">완성</span></div>
+<div id="t-toeic" class="c bhs"><span>TOEIC</span> <span>&amp;</span><br /><span class="coral">OPIC</span></div>
+<div id="t-sub" class="c">토익·오픽 기초부터 실전까지<br />단기 집중 특강</div>
+<div id="t-chev" class="chev bhs">주말 이틀이면 끝!</div>
+</div>
+      <script>
+        const B = 0.47244, DUR = 4.252;
+        const tl = gsap.timeline({ paused: true });
+tl.fromTo("#t-pill", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: .3, ease: "power3.out" }, 0.05);
+tl.fromTo("#t-2w span", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: .3, ease: "power4.out", stagger: B }, B);
+tl.fromTo("#t-toeic span", { opacity: 0, y: 100 }, { opacity: 1, y: 0, duration: .32, ease: "back.out(1.8)", stagger: B * .5 }, 3 * B);
+tl.fromTo("#t-sub", { opacity: 0 }, { opacity: 1, duration: .4 }, 4 * B);
+tl.fromTo("#t-chev", { opacity: 0, x: -900 }, { opacity: 1, x: 0, duration: .4, ease: "power3.out" }, 5 * B);
+tl.to("#t-toeic", { scale: 1.04, duration: B, yoyo: true, repeat: 1, ease: "sine.inOut" }, 6 * B);
+tl.to("#root > *:not(.grid)", { opacity: 0, x: -80, duration: .2, ease: "power2.in" }, DUR - .2);
+        window.__timelines["title"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

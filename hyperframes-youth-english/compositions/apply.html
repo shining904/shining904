@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+@font-face { font-family: "Black Han Sans"; src: url("fonts/black-han-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+@font-face { font-family: "Black Han Sans"; src: url("fonts/black-han-sans-korean-400-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 500; src: url("fonts/noto-sans-kr-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 500; src: url("fonts/noto-sans-kr-korean-500-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 800; src: url("fonts/noto-sans-kr-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 800; src: url("fonts/noto-sans-kr-korean-800-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Noto Sans KR", sans-serif; color: #fff;
+  background: radial-gradient(circle at 50% 28%, #1c3a8a 0%, #11265f 55%, #0a173d 100%); }
+.bhs { font-family: "Black Han Sans", sans-serif; font-weight: 400; }
+.lime { color: #c9e83c; } .coral { color: #ff5c5c; }
+.grid { position: absolute; inset: 0; opacity: .08;
+  background-image: linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px);
+  background-size: 90px 90px; }
+.c { position: absolute; left: 120px; width: 768px; text-align: center; }
+.chev { position: absolute; height: 120px; background: #c9e83c; color: #0b1a45;
+  clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%, 7% 50%);
+  display: flex; align-items: center; justify-content: center; }
+
+#a-l1 { top: 300px; font-size: 52px; }
+#a-l2 { top: 370px; font-size: 84px; line-height: 1.12; }
+#a-l2 span { display: inline-block; }
+#a-card { position: absolute; left: 318px; top: 590px; width: 372px; padding: 26px 26px 22px;
+  border-radius: 40px; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.45); text-align: center; }
+#a-qr { display: block; width: 320px; height: 320px; image-rendering: pixelated; }
+#a-cap { margin-top: 12px; padding: 10px 0; border-radius: 18px; background: #c9e83c; color: #0b1a45; font-size: 40px; }
+#a-scan { position: absolute; left: 26px; right: 26px; top: 26px; height: 8px; border-radius: 4px; background: #ff5c5c; box-shadow: 0 0 24px #ff5c5c; opacity: 0; }
+#a-info { position: absolute; left: 130px; width: 760px; top: 1068px; display: flex; flex-direction: column; gap: 4px; }
+.row { display: flex; align-items: center; gap: 20px; font-size: 32px; font-weight: 500; }
+.tag { flex: none; width: 160px; padding: 5px 0; border-radius: 999px; background: #c9e83c; color: #0b1a45; text-align: center; font-size: 28px; font-weight: 800; }
+.row b { font-weight: 800; }
+#a-logo { position: absolute; left: 404px; top: 1300px; width: 200px; padding: 12px 0; border-radius: 26px; background: #fff; text-align: center; }
+#a-logo img { width: 160px; display: block; margin: 0 auto; }
+</style>
+      <div id="root" data-composition-id="apply" data-width="1080" data-height="1920">
+<div class="grid"></div>
+<div id="a-l1" class="c">토익 오픽 공부,</div>
+<div id="a-l2" class="c bhs"><span>이번엔 <span class="lime">제대로</span></span><br /><span>시작해보세요!</span></div>
+<div id="a-card"><img id="a-qr" src="assets/qr.png" alt="신청 QR코드" /><div id="a-cap" class="bhs">QR로 신청 바로가기</div><div id="a-scan"></div></div>
+<div id="a-info">
+  <div class="row"><span class="tag">교육장소</span>이천시 청년창업지원센터</div>
+  <div class="row"><span class="tag">운영사무국</span><b>070-4922-2298</b></div>
+  <div class="row"><span class="tag">이천시청</span>청년아동과 <b>031-645-3687</b></div>
+</div>
+<div id="a-logo"><img src="assets/icheon-logo.png" alt="이천시" /></div>
+</div>
+      <script>
+        const B = 0.47244, DUR = 5.965;
+        const tl = gsap.timeline({ paused: true });
+tl.fromTo("#a-l1", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: .3, ease: "power3.out" }, 0.05);
+tl.fromTo("#a-l2 > span", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: .3, ease: "power4.out", stagger: B }, B);
+tl.fromTo("#a-card", { opacity: 0, scale: .3, rotation: 8 }, { opacity: 1, scale: 1, rotation: 0, duration: .45, ease: "back.out(1.7)" }, 3 * B);
+tl.fromTo("#a-scan", { opacity: 0, y: 0 }, { opacity: .9, y: 320, duration: .8, ease: "sine.inOut" }, 4 * B);
+tl.to("#a-scan", { opacity: 0, duration: .15 }, 4 * B + .8);
+tl.fromTo(".row", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: .3, ease: "power3.out", stagger: B * .7 }, 5 * B);
+tl.fromTo("#a-logo", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .4 }, 7 * B);
+tl.to("#a-card", { scale: 1.05, duration: B, yoyo: true, repeat: 3, ease: "sine.inOut" }, 8 * B);
+        window.__timelines["apply"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+@font-face { font-family: "Black Han Sans"; src: url("fonts/black-han-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+@font-face { font-family: "Black Han Sans"; src: url("fonts/black-han-sans-korean-400-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 500; src: url("fonts/noto-sans-kr-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 500; src: url("fonts/noto-sans-kr-korean-500-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 800; src: url("fonts/noto-sans-kr-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 800; src: url("fonts/noto-sans-kr-korean-800-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Noto Sans KR", sans-serif; color: #fff;
+  background: radial-gradient(circle at 50% 28%, #1c3a8a 0%, #11265f 55%, #0a173d 100%); }
+.bhs { font-family: "Black Han Sans", sans-serif; font-weight: 400; }
+.lime { color: #c9e83c; } .coral { color: #ff5c5c; }
+.grid { position: absolute; inset: 0; opacity: .08;
+  background-image: linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px);
+  background-size: 90px 90px; }
+.c { position: absolute; left: 120px; width: 768px; text-align: center; }
+.chev { position: absolute; height: 120px; background: #c9e83c; color: #0b1a45;
+  clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%, 7% 50%);
+  display: flex; align-items: center; justify-content: center; }
+
+#root { background: none; }
+.mq { position: absolute; left: 0; white-space: nowrap; font-family: "Black Han Sans", sans-serif; font-size: 190px; line-height: 1;
+  color: transparent; -webkit-text-stroke: 3px rgba(201,232,60,.22); }
+#m1 { top: 1440px; } #m2 { top: 1650px; -webkit-text-stroke-color: rgba(255,255,255,.12); }
+</style>
+      <div id="root" data-composition-id="deco" data-width="1080" data-height="1920">
+<div id="m1" class="mq">TOEIC · OPIC · TOEIC · OPIC · TOEIC · OPIC · TOEIC · OPIC ·</div>
+<div id="m2" class="mq">2주 완성 · 2주 완성 · 2주 완성 · 2주 완성 · 2주 완성 ·</div>
+</div>
+      <script>
+        const B = 0.47244, DUR = 22.500;
+        const tl = gsap.timeline({ paused: true });
+tl.fromTo("#m1", { x: 0 }, { x: -1600, duration: DUR, ease: "none" }, 0);
+tl.fromTo("#m2", { x: -1600 }, { x: 0, duration: DUR, ease: "none" }, 0);
+        window.__timelines["deco"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

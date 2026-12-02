@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+@font-face { font-family: "Black Han Sans"; src: url("fonts/black-han-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+@font-face { font-family: "Black Han Sans"; src: url("fonts/black-han-sans-korean-400-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 500; src: url("fonts/noto-sans-kr-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 500; src: url("fonts/noto-sans-kr-korean-500-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 800; src: url("fonts/noto-sans-kr-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 800; src: url("fonts/noto-sans-kr-korean-800-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Noto Sans KR", sans-serif; color: #fff;
+  background: radial-gradient(circle at 50% 28%, #1c3a8a 0%, #11265f 55%, #0a173d 100%); }
+.bhs { font-family: "Black Han Sans", sans-serif; font-weight: 400; }
+.lime { color: #c9e83c; } .coral { color: #ff5c5c; }
+.grid { position: absolute; inset: 0; opacity: .08;
+  background-image: linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px);
+  background-size: 90px 90px; }
+.c { position: absolute; left: 120px; width: 768px; text-align: center; }
+.chev { position: absolute; height: 120px; background: #c9e83c; color: #0b1a45;
+  clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%, 7% 50%);
+  display: flex; align-items: center; justify-content: center; }
+
+#f-head { top: 310px; font-size: 74px; line-height: 1.2; }
+.f { position: absolute; left: 120px; width: 768px; height: 240px; border-radius: 32px;
+  background: rgba(255,255,255,.08); border: 3px solid rgba(201,232,60,.55); display: flex; align-items: center; gap: 36px; padding: 0 40px; }
+#f1 { top: 450px; } #f2 { top: 720px; } #f3 { top: 990px; }
+.f .ic { flex: none; width: 130px; height: 130px; border-radius: 50%; background: #0b1a45; display: flex; align-items: center; justify-content: center; }
+.f .tx { font-size: 50px; font-weight: 800; line-height: 1.3; }
+.f .tx small { display: block; font-size: 38px; font-weight: 500; color: #9ec3ff; }
+</style>
+      <div id="root" data-composition-id="feat" data-width="1080" data-height="1920">
+<div class="grid"></div>
+<div id="f-head" class="c bhs">기초부터 <span class="lime">실전</span>까지</div>
+<div id="f1" class="f"><div class="ic"><svg viewBox="0 0 24 24" width="84" height="84" fill="none" stroke="#c9e83c" stroke-width="2.2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.5" y="14" width="5" height="7" rx="2"/><rect x="16.5" y="14" width="5" height="7" rx="2"/></svg></div><div class="tx">LC 핵심 유형<small>& 듣기 전략</small></div></div>
+<div id="f2" class="f"><div class="ic"><svg viewBox="0 0 24 24" width="84" height="84" fill="none" stroke="#c9e83c" stroke-width="2.2" stroke-linejoin="round"><path d="M2 5c3-1.5 6.5-1.5 10 1 3.5-2.5 7-2.5 10-1v14c-3-1.5-6.5-1.5-10 1-3.5-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></svg></div><div class="tx">RC 문법 문제풀이<small>& 독해 전략</small></div></div>
+<div id="f3" class="f"><div class="ic"><svg viewBox="0 0 24 24" width="84" height="84" fill="none" stroke="#c9e83c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg></div><div class="tx">실전 문제 풀이<small>& 개별 피드백</small></div></div>
+</div>
+      <script>
+        const B = 0.47244, DUR = 3.307;
+        const tl = gsap.timeline({ paused: true });
+tl.fromTo("#f-head", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: .3, ease: "power4.out" }, 0.05);
+tl.fromTo(".f", { opacity: 0, x: 400 }, { opacity: 1, x: 0, duration: .35, ease: "power3.out", stagger: B * .8 }, B * .8);
+tl.fromTo(".f .ic", { rotation: -90, scale: 0 }, { rotation: 0, scale: 1, duration: .35, ease: "back.out(2)", stagger: B * .8 }, B * .8 + .1);
+tl.to(".f", { borderColor: "#c9e83c", backgroundColor: "rgba(201,232,60,.14)", duration: .2, stagger: B, yoyo: true, repeat: 1 }, 4 * B);
+tl.to("#root > *:not(.grid)", { opacity: 0, duration: .2 }, DUR - .2);
+        window.__timelines["feat"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+@font-face { font-family: "Black Han Sans"; src: url("fonts/black-han-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+@font-face { font-family: "Black Han Sans"; src: url("fonts/black-han-sans-korean-400-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 500; src: url("fonts/noto-sans-kr-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 500; src: url("fonts/noto-sans-kr-korean-500-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 800; src: url("fonts/noto-sans-kr-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 800; src: url("fonts/noto-sans-kr-korean-800-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Noto Sans KR", sans-serif; color: #fff;
+  background: radial-gradient(circle at 50% 28%, #1c3a8a 0%, #11265f 55%, #0a173d 100%); }
+.bhs { font-family: "Black Han Sans", sans-serif; font-weight: 400; }
+.lime { color: #c9e83c; } .coral { color: #ff5c5c; }
+.grid { position: absolute; inset: 0; opacity: .08;
+  background-image: linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px);
+  background-size: 90px 90px; }
+.c { position: absolute; left: 120px; width: 768px; text-align: center; }
+.chev { position: absolute; height: 120px; background: #c9e83c; color: #0b1a45;
+  clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%, 7% 50%);
+  display: flex; align-items: center; justify-content: center; }
+
+#s-head { top: 300px; font-size: 76px; }
+.card { position: absolute; left: 120px; width: 768px; height: 380px; border-radius: 40px; background: rgba(255,255,255,.96); color: #11265f; overflow: hidden; }
+#c1 { top: 420px; } #c2 { top: 850px; }
+.card .chev { left: 0; top: 30px; width: 290px; height: 92px; font-size: 54px; }
+.lv { position: absolute; left: 310px; top: 38px; font-size: 54px; font-weight: 800; }
+.dt { position: absolute; left: 44px; top: 150px; font-size: 76px; letter-spacing: -2px; color: #11265f; }
+.dt small { font-size: 50px; color: #5a6b99; }
+.nt { position: absolute; left: 44px; top: 280px; right: 30px; font-size: 36px; font-weight: 500; color: #33456f; line-height: 1.45; }
+.nt b { color: #d62f2f; font-weight: 800; }
+#s-foot { top: 1570px; font-size: 44px; font-weight: 500; }
+#s-foot b { color: #c9e83c; font-weight: 800; }
+</style>
+      <div id="root" data-composition-id="sched" data-width="1080" data-height="1920">
+<div class="grid"></div>
+<div id="s-head" class="c bhs">교육<span class="lime">일정</span></div>
+<div id="c1" class="card">
+  <div class="chev bhs">OPIC</div><div class="lv">초급반</div>
+  <div class="dt bhs">12.5<small>(토)</small> · 12.6<small>(일)</small></div>
+  <div class="nt"><b>✔</b> 나만의 답변 작성 &nbsp; <b>✔</b> 스피킹 연습</div>
+</div>
+<div id="c2" class="card">
+  <div class="chev bhs">TOEIC</div><div class="lv">중급반</div>
+  <div class="dt bhs">12.12<small>(토)</small> · 12.13<small>(일)</small></div>
+  <div class="nt"><b>✔</b> 중급·문법 어휘 &nbsp;|&nbsp; 총 2회 · 14시간</div>
+</div>
+</div>
+      <script>
+        const B = 0.47244, DUR = 6.142;
+        const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s-head", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: .3, ease: "power3.out" }, 0.05);
+tl.fromTo("#c1", { opacity: 0, x: 1100 }, { opacity: 1, x: 0, duration: .45, ease: "power4.out" }, B);
+tl.fromTo("#c1 .chev", { x: -420 }, { x: 0, duration: .35, ease: "power3.out" }, 2 * B);
+tl.fromTo("#c1 .dt", { opacity: 0, scale: .7, transformOrigin: "left center" }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2)" }, 3 * B);
+tl.fromTo("#c1 .nt", { opacity: 0 }, { opacity: 1, duration: .3 }, 4 * B);
+tl.fromTo("#c2", { opacity: 0, x: -1100 }, { opacity: 1, x: 0, duration: .45, ease: "power4.out" }, 5 * B);
+tl.fromTo("#c2 .chev", { x: -420 }, { x: 0, duration: .35, ease: "power3.out" }, 6 * B);
+tl.fromTo("#c2 .dt", { opacity: 0, scale: .7, transformOrigin: "left center" }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2)" }, 7 * B);
+tl.fromTo("#c2 .nt", { opacity: 0 }, { opacity: 1, duration: .3 }, 7.5 * B);
+tl.to("#root > *:not(.grid)", { opacity: 0, y: -80, duration: .2, ease: "power2.in" }, DUR - .2);
+        window.__timelines["sched"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

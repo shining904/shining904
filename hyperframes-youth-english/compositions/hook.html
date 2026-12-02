@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+@font-face { font-family: "Black Han Sans"; src: url("fonts/black-han-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+@font-face { font-family: "Black Han Sans"; src: url("fonts/black-han-sans-korean-400-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 500; src: url("fonts/noto-sans-kr-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 500; src: url("fonts/noto-sans-kr-korean-500-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 800; src: url("fonts/noto-sans-kr-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+@font-face { font-family: "Noto Sans KR"; font-weight: 800; src: url("fonts/noto-sans-kr-korean-800-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+#root { position: absolute; inset: 0; overflow: hidden; font-family: "Noto Sans KR", sans-serif; color: #fff;
+  background: radial-gradient(circle at 50% 28%, #1c3a8a 0%, #11265f 55%, #0a173d 100%); }
+.bhs { font-family: "Black Han Sans", sans-serif; font-weight: 400; }
+.lime { color: #c9e83c; } .coral { color: #ff5c5c; }
+.grid { position: absolute; inset: 0; opacity: .08;
+  background-image: linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px);
+  background-size: 90px 90px; }
+.c { position: absolute; left: 120px; width: 768px; text-align: center; }
+.chev { position: absolute; height: 120px; background: #c9e83c; color: #0b1a45;
+  clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%, 7% 50%);
+  display: flex; align-items: center; justify-content: center; }
+
+#h-l1 { top: 470px; font-size: 104px; line-height: 1; }
+#h-l1 span, #h-l2 span { display: inline-block; }
+#h-l2 { top: 620px; font-size: 176px; line-height: 1.05; }
+#h-bar { position: absolute; left: 190px; top: 1010px; width: 628px; height: 26px; background: #c9e83c; transform-origin: left center; }
+.bub { position: absolute; padding: 14px 30px; border-radius: 36px; font-size: 44px; font-weight: 800; }
+.bub:after { content: ""; position: absolute; bottom: -22px; left: 46px; border: 14px solid transparent; border-top: 18px solid currentColor; }
+#b1 { left: 130px; top: 310px; background: #fff; color: #11265f; }
+#b1:after { border-top-color: #fff; }
+#b2 { left: 660px; top: 1110px; background: #ff5c5c; color: #fff; }
+#b2:after { border-top-color: #ff5c5c; left: auto; right: 46px; }
+#b3 { left: 140px; top: 1110px; background: #c9e83c; color: #11265f; }
+#b3:after { border-top-color: #c9e83c; }
+</style>
+      <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+<div class="grid"></div>
+<div id="b1" class="bub">Hello!</div>
+<div id="b2" class="bub">990</div>
+<div id="b3" class="bub">IM2 → AL</div>
+<div id="h-l1" class="c bhs"><span>토익</span> <span class="coral">오픽</span> <span>공부,</span></div>
+<div id="h-l2" class="c bhs"><span>이번엔</span><br /><span class="lime">제대로!</span></div>
+<div id="h-bar"></div>
+</div>
+      <script>
+        const B = 0.47244, DUR = 2.835;
+        const tl = gsap.timeline({ paused: true });
+tl.fromTo("#h-l1 span", { opacity: 1, scale: 1.1 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2)", stagger: B * .5 }, 0);
+tl.fromTo("#h-l2 span", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: .3, ease: "power4.out", stagger: B * 1.5 }, 1.5 * B);
+tl.fromTo("#h-bar", { scaleX: 0 }, { scaleX: 1, duration: .35, ease: "power3.out" }, 3.5 * B);
+tl.fromTo(".bub", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2.5)", stagger: B }, 0.2);
+tl.to(".bub", { y: -18, duration: B * 2, yoyo: true, repeat: 3, ease: "sine.inOut" }, 1.0);
+tl.to("#h-l1, #h-l2, #h-bar, .bub", { opacity: 0, y: -60, duration: .2, ease: "power2.in" }, DUR - .2);
+        window.__timelines["hook"] = tl;
+      </script>
+    </template>
+  </body>
+</html>
