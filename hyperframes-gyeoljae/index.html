@@ -23,7 +23,7 @@
       .stamp { border: 8px solid #e23b3b; color: #e23b3b; border-radius: 14px; font-family: "Black Han Sans", sans-serif; padding: 6px 26px; display: inline-block; background: rgba(0,0,0,.18); }
       #op-name { top: 1120px; font-size: 92px; font-family: "Black Han Sans", sans-serif; letter-spacing: 2px; }
       #op-name small { display: block; font-family: "Noto Sans KR", sans-serif; font-weight: 800; font-size: 30px; letter-spacing: 14px; color: #d8eeff; margin-bottom: 10px; }
-      #op-grade { top: 1260px; }
+      #op-grade { top: 1300px; }
       #op-grade .stamp { font-size: 64px; transform: rotate(-6deg); }
       #relay { top: 1060px; font-size: 38px; }
       #relay .bar { margin: 16px auto 0; width: 480px; height: 14px; border: 2px solid #fff; border-radius: 8px; overflow: hidden; }
@@ -44,9 +44,9 @@
     </style>
   </head>
   <body>
-    <!-- AI-generated picture (Higgsfield: GPT Image keyframes, Seedance 2.5 clips); score ElevenLabs Music;
+    <!-- AI-generated picture (Higgsfield: GPT Image keyframes, Seedance 2.5 clips; c9 is the field-crew ending); score ElevenLabs Music;
          dialogue ElevenLabs v4; sound effects synthesised (gen/audio/sfx); mix built by gen/audio/mix.sh. -->
-    <div id="root" data-composition-id="main" data-start="0" data-duration="25" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="28" data-width="1080" data-height="1920">
       <video id="shot1" class="clip" src="assets/c1.mp4" muted playsinline data-start="0" data-duration="2.8" data-media-start="0" data-track-index="0"></video>
       <video id="shot2" class="clip" src="assets/c2.mp4" muted playsinline data-start="2.8" data-duration="3.0" data-media-start="0.9" data-track-index="1"></video>
       <video id="shot3" class="clip" src="assets/c3.mp4" muted playsinline data-start="5.8" data-duration="4.0" data-media-start="0.6" data-track-index="0"></video>
@@ -54,7 +54,8 @@
       <video id="shot5" class="clip" src="assets/c5.mp4" muted playsinline data-start="14.4" data-duration="1.8" data-media-start="1.0" data-track-index="0"></video>
       <video id="shot6" class="clip" src="assets/c6.mp4" muted playsinline data-start="16.2" data-duration="1.4" data-media-start="0.5" data-track-index="1"></video>
       <video id="shot7" class="clip" src="assets/c7.mp4" muted playsinline data-start="17.6" data-duration="3.0" data-media-start="1.4" data-track-index="0"></video>
-      <video id="shot8" class="clip" src="assets/c8.mp4" muted playsinline data-start="20.6" data-duration="4.4" data-media-start="0.6" data-track-index="1"></video>
+      <video id="shot9" class="clip" src="assets/c9.mp4" muted playsinline data-start="20.6" data-duration="4.6" data-media-start="0" data-track-index="1"></video>
+      <video id="shot8" class="clip" src="assets/c8.mp4" muted playsinline data-start="25.2" data-duration="2.8" data-media-start="1.9" data-track-index="0"></video>
 
       <div id="op-name" class="ov c clip" data-start="0.2" data-duration="2.6" data-track-index="2"><small>OPERATION</small>작전명: 결재</div>
       <div id="op-grade" class="ov c clip" data-start="0.9" data-duration="1.9" data-track-index="3"><span class="stamp">등급: 국가기밀급</span></div>
@@ -65,13 +66,14 @@
       <div id="doc" class="ov clip" data-start="14.5" data-duration="2.4" data-track-index="3"><span class="tag stamp">긴급</span><div class="t">[긴급] ○○동 골목<br />가로등 1개 <b>고장</b></div><div class="s">주민 민원 접수 · 첨부: 현장 사진 1매</div></div>
       <div id="sub4" class="ov c sub clip" data-start="18.5" data-duration="1.1" data-track-index="2">지금 바로.</div>
       <div id="done" class="ov c clip" data-start="19.6" data-duration="1.0" data-track-index="3"><span class="stamp">결재 완료</span></div>
-      <div id="end1" class="ov c clip" data-start="22.0" data-duration="3.0" data-track-index="2">작은 민원도,</div>
-      <div id="end2" class="ov c clip" data-start="22.5" data-duration="2.5" data-track-index="3"><span>국가기밀급</span>으로.</div>
-      <div id="endtag" class="ov c clip" data-start="22.9" data-duration="2.1" data-track-index="4">#이천시</div>
-      <img id="logo" class="ov clip" src="assets/icheon-logo-dark.png" alt="이천시" data-start="22.9" data-duration="2.1" data-track-index="5" />
-      <div id="ainote" class="ov c clip" data-start="22.9" data-duration="2.1" data-track-index="6">이 영상은 생성형 AI로 제작되었습니다.</div>
+      <div id="sub5" class="ov c sub clip" data-start="23.2" data-duration="1.9" data-track-index="2">…아까 고쳤는데요?</div>
+      <div id="end1" class="ov c clip" data-start="25.3" data-duration="2.7" data-track-index="2">작은 민원도,</div>
+      <div id="end2" class="ov c clip" data-start="25.7" data-duration="2.3" data-track-index="3"><span>결재보다</span> 빠르게.</div>
+      <div id="endtag" class="ov c clip" data-start="26.0" data-duration="2.0" data-track-index="4">#이천시</div>
+      <img id="logo" class="ov clip" src="assets/icheon-logo-dark.png" alt="이천시" data-start="26.0" data-duration="2.0" data-track-index="5" />
+      <div id="ainote" class="ov c clip" data-start="26.0" data-duration="2.0" data-track-index="6">이 영상은 생성형 AI로 제작되었습니다.</div>
 
-      <audio id="soundtrack" src="assets/mix.wav" data-start="0" data-duration="25" data-track-index="7"></audio>
+      <audio id="soundtrack" src="assets/mix.wav" data-start="0" data-duration="28" data-track-index="7"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
@@ -84,8 +86,8 @@
       tl.set("#relay-n", { textContent: "2" }, 3.9);
       tl.set("#relay-n", { textContent: "3" }, 4.78);
       tl.to("#relay", { opacity: 0, duration: 0.2 }, 5.6);
-      ["#sub1", "#sub2", "#sub3", "#sub4"].forEach((s, i) => {
-        const st = [10.1, 11.3, 12.5, 18.5][i], d = [1.0, 1.0, 1.3, 1.1][i];
+      ["#sub1", "#sub2", "#sub3", "#sub4", "#sub5"].forEach((s, i) => {
+        const st = [10.1, 11.3, 12.5, 18.5, 23.2][i], d = [1.0, 1.0, 1.3, 1.1, 1.9][i];
         tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.12 }, st);
         tl.to(s, { opacity: 0, duration: 0.15 }, st + d - 0.15);
       });
@@ -95,9 +97,9 @@
       tl.fromTo("#done .stamp", { opacity: 0, scale: 3 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power4.in" }, 19.6);
       tl.fromTo("#root", { x: 0 }, { x: 0, keyframes: [{ x: -14 }, { x: 12 }, { x: -6 }, { x: 0 }], duration: 0.25 }, 19.62);
       tl.to("#done", { opacity: 0, duration: 0.2 }, 20.4);
-      tl.fromTo("#end1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 }, 22.0);
-      tl.fromTo("#end2", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 22.5);
-      tl.fromTo("#endtag, #logo, #ainote", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 22.9);
+      tl.fromTo("#end1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 }, 25.3);
+      tl.fromTo("#end2", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 25.7);
+      tl.fromTo("#endtag, #logo, #ainote", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 26.0);
       window.__timelines["main"] = tl;
     </script>
   </body>
