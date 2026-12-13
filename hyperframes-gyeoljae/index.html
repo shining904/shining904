@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>결재 올립니다</title>
+    <script src="gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Black Han Sans"; src: url("fonts/black-han-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+      @font-face { font-family: "Black Han Sans"; src: url("fonts/black-han-sans-korean-400-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+      @font-face { font-family: "Noto Sans KR"; font-weight: 500; src: url("fonts/noto-sans-kr-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+      @font-face { font-family: "Noto Sans KR"; font-weight: 500; src: url("fonts/noto-sans-kr-korean-500-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+      @font-face { font-family: "Noto Sans KR"; font-weight: 800; src: url("fonts/noto-sans-kr-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2190-21FF; }
+      @font-face { font-family: "Noto Sans KR"; font-weight: 800; src: url("fonts/noto-sans-kr-korean-800-normal.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7AF; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; font-family: "Noto Sans KR", sans-serif; color: #fff; }
+      video.clip { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .ov { position: absolute; }
+      .c { left: 120px; width: 768px; text-align: center; }
+      .hud { font-family: "Noto Sans KR", sans-serif; font-weight: 800; letter-spacing: 6px; text-shadow: 0 2px 12px rgba(0,0,0,.9); }
+      .sub { top: 1120px; font-size: 54px; font-weight: 800; text-shadow: 0 3px 14px rgba(0,0,0,.95), 0 0 2px #000; }
+      .stamp { border: 8px solid #e23b3b; color: #e23b3b; border-radius: 14px; font-family: "Black Han Sans", sans-serif; padding: 6px 26px; display: inline-block; background: rgba(0,0,0,.18); }
+      #op-name { top: 1120px; font-size: 92px; font-family: "Black Han Sans", sans-serif; letter-spacing: 2px; }
+      #op-name small { display: block; font-family: "Noto Sans KR", sans-serif; font-weight: 800; font-size: 30px; letter-spacing: 14px; color: #d8eeff; margin-bottom: 10px; }
+      #op-grade { top: 1260px; }
+      #op-grade .stamp { font-size: 64px; transform: rotate(-6deg); }
+      #relay { top: 1060px; font-size: 38px; }
+      #relay .bar { margin: 16px auto 0; width: 480px; height: 14px; border: 2px solid #fff; border-radius: 8px; overflow: hidden; }
+      #relay .fill { width: 0; height: 100%; background: #e23b3b; }
+      #doc { top: 330px; left: 150px; width: 708px; padding: 30px 36px 34px; background: #f6f3ea; color: #1b1b1b; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+      #doc .tag { position: absolute; right: 26px; top: -34px; font-size: 52px; transform: rotate(8deg); background: #f6f3ea; }
+      #doc .t { font-size: 40px; font-weight: 800; line-height: 1.35; }
+      #doc .t b { color: #d22; }
+      #doc .s { margin-top: 14px; font-size: 30px; font-weight: 500; color: #555; border-top: 2px solid #ccc; padding-top: 12px; }
+      #done { top: 760px; }
+      #done .stamp { font-size: 120px; transform: rotate(-8deg); border-width: 12px; padding: 4px 40px; }
+      #end1 { top: 520px; font-size: 64px; font-weight: 800; text-shadow: 0 3px 16px rgba(0,0,0,.9); }
+      #end2 { top: 610px; font-size: 104px; font-family: "Black Han Sans", sans-serif; text-shadow: 0 4px 20px rgba(0,0,0,.9); }
+      #end2 span { color: #ffd38a; }
+      #endtag { top: 770px; font-size: 44px; font-weight: 800; color: #ffe2b0; }
+      #logo { left: 444px; top: 1050px; width: 192px; filter: drop-shadow(0 2px 10px rgba(0,0,0,.7)); }
+      #ainote { top: 1210px; font-size: 28px; font-weight: 500; color: rgba(255,255,255,.75); }
+    </style>
+  </head>
+  <body>
+    <!-- AI-generated picture (Higgsfield: GPT Image keyframes, Seedance 2.5 clips); score ElevenLabs Music;
+         dialogue ElevenLabs v4; sound effects synthesised (gen/audio/sfx); mix built by gen/audio/mix.sh. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25" data-width="1080" data-height="1920">
+      <video id="shot1" class="clip" src="assets/c1.mp4" muted playsinline data-start="0" data-duration="2.8" data-media-start="0" data-track-index="0"></video>
+      <video id="shot2" class="clip" src="assets/c2.mp4" muted playsinline data-start="2.8" data-duration="3.0" data-media-start="0.9" data-track-index="1"></video>
+      <video id="shot3" class="clip" src="assets/c3.mp4" muted playsinline data-start="5.8" data-duration="4.0" data-media-start="0.6" data-track-index="0"></video>
+      <video id="shot4" class="clip" src="assets/c4.mp4" muted playsinline data-start="9.8" data-duration="4.6" data-media-start="0.4" data-track-index="1"></video>
+      <video id="shot5" class="clip" src="assets/c5.mp4" muted playsinline data-start="14.4" data-duration="1.8" data-media-start="1.0" data-track-index="0"></video>
+      <video id="shot6" class="clip" src="assets/c6.mp4" muted playsinline data-start="16.2" data-duration="1.4" data-media-start="0.5" data-track-index="1"></video>
+      <video id="shot7" class="clip" src="assets/c7.mp4" muted playsinline data-start="17.6" data-duration="3.0" data-media-start="1.4" data-track-index="0"></video>
+      <video id="shot8" class="clip" src="assets/c8.mp4" muted playsinline data-start="20.6" data-duration="4.4" data-media-start="0.6" data-track-index="1"></video>
+
+      <div id="op-name" class="ov c clip" data-start="0.2" data-duration="2.6" data-track-index="2"><small>OPERATION</small>작전명: 결재</div>
+      <div id="op-grade" class="ov c clip" data-start="0.9" data-duration="1.9" data-track-index="3"><span class="stamp">등급: 국가기밀급</span></div>
+      <div id="relay" class="ov c hud clip" data-start="2.9" data-duration="2.9" data-track-index="2">결재 라인 돌파 <span id="relay-n">1</span>/4<div class="bar"><div class="fill"></div></div></div>
+      <div id="sub1" class="ov c sub clip" data-start="10.0" data-duration="1.1" data-track-index="2">…암구호.</div>
+      <div id="sub2" class="ov c sub clip" data-start="11.25" data-duration="1.1" data-track-index="3">시민이…</div>
+      <div id="sub3" class="ov c sub clip" data-start="12.45" data-duration="1.4" data-track-index="2">…먼저다.</div>
+      <div id="doc" class="ov clip" data-start="14.5" data-duration="2.4" data-track-index="3"><span class="tag stamp">긴급</span><div class="t">[긴급] ○○동 골목<br />가로등 1개 <b>고장</b></div><div class="s">주민 민원 접수 · 첨부: 현장 사진 1매</div></div>
+      <div id="sub4" class="ov c sub clip" data-start="18.5" data-duration="1.1" data-track-index="2">지금 바로.</div>
+      <div id="done" class="ov c clip" data-start="19.6" data-duration="1.0" data-track-index="3"><span class="stamp">결재 완료</span></div>
+      <div id="end1" class="ov c clip" data-start="22.0" data-duration="3.0" data-track-index="2">작은 민원도,</div>
+      <div id="end2" class="ov c clip" data-start="22.5" data-duration="2.5" data-track-index="3"><span>국가기밀급</span>으로.</div>
+      <div id="endtag" class="ov c clip" data-start="22.9" data-duration="2.1" data-track-index="4">#이천시</div>
+      <img id="logo" class="ov clip" src="assets/icheon-logo-dark.png" alt="이천시" data-start="22.9" data-duration="2.1" data-track-index="5" />
+      <div id="ainote" class="ov c clip" data-start="22.9" data-duration="2.1" data-track-index="6">이 영상은 생성형 AI로 제작되었습니다.</div>
+
+      <audio id="soundtrack" src="assets/mix.wav" data-start="0" data-duration="25" data-track-index="7"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#op-name", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 0.2);
+      tl.fromTo("#op-grade .stamp", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power4.in" }, 0.9);
+      tl.to("#op-name, #op-grade", { opacity: 0, duration: 0.2 }, 2.6);
+      tl.fromTo("#relay", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.9);
+      tl.fromTo("#relay .fill", { width: "25%" }, { width: "75%", duration: 2.0, ease: "steps(2)" }, 3.0);
+      tl.set("#relay-n", { textContent: "2" }, 3.9);
+      tl.set("#relay-n", { textContent: "3" }, 4.78);
+      tl.to("#relay", { opacity: 0, duration: 0.2 }, 5.6);
+      ["#sub1", "#sub2", "#sub3", "#sub4"].forEach((s, i) => {
+        const st = [10.0, 11.25, 12.45, 18.5][i], d = [1.1, 1.1, 1.4, 1.1][i];
+        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.12 }, st);
+        tl.to(s, { opacity: 0, duration: 0.15 }, st + d - 0.15);
+      });
+      tl.fromTo("#doc", { opacity: 0, y: 60, rotation: -3 }, { opacity: 1, y: 0, rotation: -1, duration: 0.3, ease: "power3.out" }, 14.5);
+      tl.fromTo("#doc .tag", { scale: 2.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.15, ease: "power4.in" }, 14.85);
+      tl.to("#doc", { opacity: 0, duration: 0.15 }, 16.75);
+      tl.fromTo("#done .stamp", { opacity: 0, scale: 3 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power4.in" }, 19.6);
+      tl.fromTo("#root", { x: 0 }, { x: 0, keyframes: [{ x: -14 }, { x: 12 }, { x: -6 }, { x: 0 }], duration: 0.25 }, 19.62);
+      tl.to("#done", { opacity: 0, duration: 0.2 }, 20.4);
+      tl.fromTo("#end1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 }, 22.0);
+      tl.fromTo("#end2", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 22.5);
+      tl.fromTo("#endtag, #logo, #ainote", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 22.9);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
